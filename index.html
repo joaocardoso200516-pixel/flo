@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fluxo Tech - Atendimento Cliente</title>
+  
+  <!-- PWA & Mobile -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0284c7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/svg+xml" href="./icon-192.svg">
+  <link rel="apple-touch-icon" href="./icon-192.svg">
+
+  <link rel="stylesheet" href="./styles.css">
+  
+  <!-- Firebase SDK Compat -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="logo-box">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      </div>
+      <div>
+        <h1>FLUXO <span>TECH</span> <span class="badge-pwa">CLIENTE</span></h1>
+      </div>
+    </div>
+
+    <div>
+      <button id="btnInstall" class="btn btn-emerald" style="display:none;padding:6px 12px;font-size:12px;" onclick="if(deferredInstallPrompt){deferredInstallPrompt.prompt();}">
+        ⬇ Instalar App
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container">
+    
+    <!-- Card de Cadastro -->
+    <section class="card">
+      <h2 class="card-title">
+        <span>👤 Seus Dados de Identificação</span>
+      </h2>
+      <div class="form-group">
+        <label for="inputNome">Nome Completo *</label>
+        <input type="text" id="inputNome" class="input-control" placeholder="Ex: João da Silva" required>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label for="inputEmpresa">Empresa / Negócio</label>
+          <input type="text" id="inputEmpresa" class="input-control" placeholder="Ex: Fluxo Soluções">
+        </div>
+        <div class="form-group">
+          <label for="inputTelefone">Telefone / WhatsApp *</label>
+          <input type="tel" id="inputTelefone" class="input-control" placeholder="(67) 99999-9999" required>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card de Envio de Mensagem e Mídia -->
+    <section class="card">
+      <h2 class="card-title">
+        <span>💬 Enviar Mensagem & Mídias</span>
+      </h2>
+
+      <!-- Preview de Anexos -->
+      <div id="previewContainer" style="display:none;"></div>
+
+      <!-- Gravador de Áudio -->
+      <div id="audioRecorderBox" class="audio-recorder-box" style="display:none;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="recording-dot"></div>
+          <span style="font-size:12px;font-weight:700;color:#ef4444;">Gravando:</span>
+          <span id="recordingTimer" style="font-family:monospace;font-weight:700;">00:00</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="cancelAudioRecording()">Cancelar</button>
+          <button type="button" class="btn btn-emerald" style="padding:6px 10px;" onclick="stopAudioRecording()">Concluir</button>
+        </div>
+      </div>
+
+      <!-- Textarea da Mensagem -->
+      <div class="form-group">
+        <textarea id="inputTexto" class="textarea-control" placeholder="Digite sua mensagem, dúvida, orçamento ou solicitação..."></textarea>
+      </div>
+
+      <!-- Botões de Anexo de Mídia -->
+      <div class="media-actions">
+        <label class="media-btn">
+          📷 Foto
+          <input type="file" id="fileImage" accept="image/*" style="display:none;">
+        </label>
+        <label class="media-btn">
+          🎥 Vídeo
+          <input type="file" id="fileVideo" accept="video/*" style="display:none;">
+        </label>
+        <button type="button" class="media-btn" onclick="startAudioRecording()">
+          🎙 Gravar Áudio
+        </button>
+      </div>
+
+      <!-- Botões de Ação / Envio -->
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-emerald" style="flex:1;" onclick="sendMessage(true)">
+          🟢 Enviar no WhatsApp (556796012955)
+        </button>
+        <button type="button" class="btn btn-cyan" style="flex:1;" onclick="sendMessage(false)">
+          ⚡ Enviar no App / Firebase
+        </button>
+      </div>
+    </section>
+
+    <!-- Histórico de Mensagens -->
+    <section class="card">
+      <h2 class="card-title">
+        <span>📜 Suas Mensagens Enviadas</span>
+      </h2>
+      <div id="historyList"></div>
+    </section>
+
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
